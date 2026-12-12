@@ -1,0 +1,49 @@
+2026-12-11T11:02:01.012Z [INFO] [order-api] Connection pool initialized min=10 max=100 host=pg-prod-01.internal:5432
+2026-12-11T11:02:05.118Z [INFO] [order-api] POST /api/orders completed in 24ms (pool active=14/100 idle=86)
+2026-12-11T11:02:09.400Z [INFO] [inventory-sync] Batch stock update committed (rows=142, duration=38ms)
+2026-12-11T11:02:14.812Z [INFO] [order-api] GET /api/orders/ord-7812 completed in 19ms (pool active=18/100 idle=82)
+2026-12-11T11:02:22.330Z [WARNING] [postgresql] Slow query detected (duration=1840ms): SELECT * FROM order_ledger WHERE status='PENDING' FOR UPDATE
+2026-12-11T11:02:26.904Z [INFO] [order-api] Connection pool utilization rising (active=46/100 idle=54)
+2026-12-11T11:02:31.119Z [WARNING] [order-api] Unclosed transaction detected in batch_export_handler; connection held for 14200ms req_id=req-aa11bb22
+2026-12-11T11:02:35.502Z [WARNING] [postgresql] Long-running idle-in-transaction session pid=29811 duration=18500ms user=svc_orders
+2026-12-11T11:02:39.880Z [WARNING] [order-api] Connection pool utilization critical (active=89/100 idle=11 waiting=6)
+2026-12-11T11:02:42.104Z [WARNING] [order-api] Connection pool utilization critical (active=98/100 idle=2 waiting=19)
+2026-12-11T11:02:44.001Z [ERROR] [order-api] TimeoutError: QueuePool limit of size 100 overflow 0 reached, connection timed out, timeout 5.00s req_id=req-cc33dd44
+Traceback (most recent call last):
+  File "/srv/order-api/db/session.py", line 64, in get_connection
+    return engine.connect()
+  File "/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 169, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 100 overflow 0 reached, connection timed out, timeout 5.00s
+2026-12-11T11:02:44.210Z [ERROR] [order-api] TimeoutError: QueuePool limit of size 100 overflow 0 reached, connection timed out, timeout 5.00s req_id=req-cc33dd45
+2026-12-11T11:02:44.210Z [ERROR] [order-api] TimeoutError: QueuePool limit of size 100 overflow 0 reached, connection timed out, timeout 5.00s req_id=req-cc33dd45
+2026-12-11T11:02:45.009Z [ERROR] [postgresql] FATAL: remaining connection slots are reserved for non-replication superuser connections
+2026-12-11T11:02:45.412Z [ERROR] [postgresql] FATAL: sorry, too many clients already (max_connections=100)
+2026-12-11T11:02:46.100Z [ERROR] [order-api] TimeoutError: QueuePool limit of size 100 overflow 0 reached, connection timed out, timeout 5.00s req_id=req-ee55ff66
+2026-12-11T11:02:46.519Z [ERROR] [inventory-sync] psycopg2.OperationalError: connection to server at "pg-prod-01.internal" (10.24.12.9), port 5432 failed: timeout expired
+2026-12-11T11:02:47.110Z [ERROR] [inventory-sync] psycopg2.OperationalError: connection to server at "pg-prod-01.internal" (10.24.12.9), port 5432 failed: timeout expired
+2026-12-11T11:02:47.880Z [ERROR] [order-api] TimeoutError: QueuePool limit of size 100 overflow 0 reached, connection timed out, timeout 5.00s req_id=req-1122aabb
+2026-12-11T11:02:48.204Z [ERROR] [order-api] TimeoutError: QueuePool limit of size 100 overflow 0 reached, connection timed out, timeout 5.00s req_id=req-3344ccdd
+2026-12-11T11:02:48.902Z [CRITICAL] [order-api] Database connection pool exhausted (active=100/100 waiting=47); rejecting incoming checkout requests
+2026-12-11T11:02:49.115Z [ERROR] [postgresql] FATAL: remaining connection slots are reserved for non-replication superuser connections
+2026-12-11T11:02:49.115Z [ERROR] [postgresql] FATAL: remaining connection slots are reserved for non-replication superuser connections
+2026-12-11T11:02:50.008Z [ERROR] [checkout-gateway] Failed to persist order ord-8821: HTTP 503 database unavailable req_id=req-5566eeff
+2026-12-11T11:02:50.450Z [ERROR] [checkout-gateway] Failed to persist order ord-8822: HTTP 503 database unavailable req_id=req-77880011
+2026-12-11T11:02:51.102Z [WARNING] [pgbouncer] pooler client_wait_timeout exceeded for database=orders_prod (waiting_clients=53)
+2026-12-11T11:02:51.780Z [ERROR] [order-api] TimeoutError: QueuePool limit of size 100 overflow 0 reached, connection timed out, timeout 5.00s req_id=req-9900aabb
+2026-12-11T11:02:52.310Z [ERROR] [order-api] TimeoutError: QueuePool limit of size 100 overflow 0 reached, connection timed out, timeout 5.00s req_id=req-bbccdd11
+2026-12-11T11:02:53.004Z [INFO] [auth-service] JWT verification completed from local JWKS cache (0 DB calls)
+2026-12-11T11:02:53.612Z [ERROR] [postgresql] FATAL: sorry, too many clients already (max_connections=100)
+2026-12-11T11:02:54.119Z [ERROR] [inventory-sync] psycopg2.OperationalError: connection to server at "pg-prod-01.internal" (10.24.12.9), port 5432 failed: timeout expired
+2026-12-11T11:02:54.990Z [CRITICAL] [order-api] Healthcheck /readyz failed: DB pool acquire timeout after 5000ms
+2026-12-11T11:02:55.501Z [ERROR] [checkout-gateway] Failed to persist order ord-8829: HTTP 503 database unavailable req_id=req-ddeeff22
+2026-12-11T11:02:56.208Z [ERROR] [order-api] TimeoutError: QueuePool limit of size 100 overflow 0 reached, connection timed out, timeout 5.00s req_id=req-11335577
+2026-12-11T11:02:57.019Z [WARNING] [postgresql] 34 sessions stuck in 'idle in transaction' state older than 25s on relation order_ledger
+2026-12-11T11:02:58.440Z [ERROR] [order-api] TimeoutError: QueuePool limit of size 100 overflow 0 reached, connection timed out, timeout 5.00s req_id=req-22446688
+2026-12-11T11:02:59.105Z [CRITICAL] [alertmanager] Firing P1 alert: PostgresPoolExhausted on pg-prod-01.internal (active=100/100, queue_wait=61)
+2026-12-11T11:03:00.220Z [INFO] [auth-service] JWT verification completed from local JWKS cache (0 DB calls)
+2026-12-11T11:03:01.402Z [ERROR] [order-api] TimeoutError: QueuePool limit of size 100 overflow 0 reached, connection timed out, timeout 5.00s req_id=req-33557799
+2026-12-11T11:03:02.118Z [ERROR] [postgresql] FATAL: remaining connection slots are reserved for non-replication superuser connections
+2026-12-11T11:03:03.004Z [ERROR] [checkout-gateway] Failed to persist order ord-8841: HTTP 503 database unavailable req_id=req-446688aa
+2026-12-11T11:03:04.219Z [WARNING] [order-api] Unclosed transaction detected in batch_export_handler; connection held for 47100ms req_id=req-aa11bb99
+2026-12-11T11:03:05.800Z [CRITICAL] [order-api] Service degraded: 94% of /api/orders requests failing with QueuePool TimeoutError

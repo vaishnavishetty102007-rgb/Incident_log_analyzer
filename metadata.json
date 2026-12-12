@@ -1,0 +1,6 @@
+{
+  "name": "TRACEPOINT — Incident Log Analyzer",
+  "description": "AI-powered incident log analyzer for on-call engineers with deterministic log preprocessing, secret redaction, token optimization measurement, and structured Gemini root-cause analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

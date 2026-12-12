@@ -1,0 +1,79 @@
+2026-12-11 09:40:01,102 - gunicorn.main - INFO - Starting gunicorn 22.0.0 (pid=4012)
+2026-12-11 09:40:01,148 - gunicorn.main - INFO - Listening at: http://0.0.0.0:8000 (4012)
+2026-12-11 09:40:01,201 - gunicorn.main - INFO - Using worker: uvicorn.workers.UvicornWorker
+2026-12-11 09:40:01,310 - gunicorn.worker - INFO - Booting worker with pid: 4025
+2026-12-11 09:40:01,412 - app.telemetry - INFO - OpenTelemetry exporter initialized for service=billing-service
+2026-12-11 09:40:01,518 - app.config - INFO - Loading environment configuration profile=production
+2026-12-11 09:40:01,602 - app.config - WARNING - Optional variable SENTRY_DSN not set; error reporting disabled
+2026-12-11 09:40:01,644 - app.config - INFO - Connecting to primary database postgres://svc_billing:sample_demo_pwd_849@db.internal:5432/billing
+2026-12-11 09:40:01,719 - app.config - ERROR - Missing required environment variable: REDIS_CLUSTER_URI
+2026-12-11 09:40:01,720 - app.bootstrap - CRITICAL - Application startup aborted due to invalid configuration in worker pid=4025
+Traceback (most recent call last):
+  File "/opt/billing-service/app/main.py", line 42, in create_app
+    settings = load_production_settings()
+  File "/opt/billing-service/app/config.py", line 89, in load_production_settings
+    redis_uri = os.environ["REDIS_CLUSTER_URI"]
+KeyError: 'REDIS_CLUSTER_URI'
+2026-12-11 09:40:01,745 - gunicorn.worker - ERROR - Exception in worker process
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/usr/local/lib/python3.12/site-packages/uvicorn/workers.py", line 66, in init_process
+    super().init_process()
+  File "/opt/billing-service/app/main.py", line 42, in create_app
+    settings = load_production_settings()
+  File "/opt/billing-service/app/config.py", line 89, in load_production_settings
+    redis_uri = os.environ["REDIS_CLUSTER_URI"]
+KeyError: 'REDIS_CLUSTER_URI'
+2026-12-11 09:40:01,790 - gunicorn.worker - INFO - Worker exiting (pid: 4025)
+2026-12-11 09:40:02,102 - gunicorn.worker - INFO - Booting worker with pid: 4031
+2026-12-11 09:40:02,211 - app.config - INFO - Loading environment configuration profile=production
+2026-12-11 09:40:02,299 - app.config - WARNING - Optional variable SENTRY_DSN not set; error reporting disabled
+2026-12-11 09:40:02,340 - app.config - ERROR - Missing required environment variable: REDIS_CLUSTER_URI
+2026-12-11 09:40:02,341 - app.bootstrap - CRITICAL - Application startup aborted due to invalid configuration in worker pid=4031
+Traceback (most recent call last):
+  File "/opt/billing-service/app/main.py", line 42, in create_app
+    settings = load_production_settings()
+  File "/opt/billing-service/app/config.py", line 89, in load_production_settings
+    redis_uri = os.environ["REDIS_CLUSTER_URI"]
+KeyError: 'REDIS_CLUSTER_URI'
+2026-12-11 09:40:02,390 - gunicorn.worker - INFO - Worker exiting (pid: 4031)
+2026-12-11 09:40:03,015 - gunicorn.worker - INFO - Booting worker with pid: 4038
+2026-12-11 09:40:03,142 - app.config - ERROR - Missing required environment variable: REDIS_CLUSTER_URI
+2026-12-11 09:40:03,142 - app.config - ERROR - Missing required environment variable: REDIS_CLUSTER_URI
+2026-12-11 09:40:03,143 - app.bootstrap - CRITICAL - Application startup aborted due to invalid configuration in worker pid=4038
+Traceback (most recent call last):
+  File "/opt/billing-service/app/main.py", line 42, in create_app
+    settings = load_production_settings()
+  File "/opt/billing-service/app/config.py", line 89, in load_production_settings
+    redis_uri = os.environ["REDIS_CLUSTER_URI"]
+KeyError: 'REDIS_CLUSTER_URI'
+2026-12-11 09:40:03,200 - gunicorn.main - ERROR - Worker failed to boot (pid=4038)
+2026-12-11 09:40:04,005 - healthcheck-sidecar - WARNING - Probe GET http://127.0.0.1:8000/healthz failed: Connection refused
+2026-12-11 09:40:04,005 - healthcheck-sidecar - WARNING - Probe GET http://127.0.0.1:8000/healthz failed: Connection refused
+2026-12-11 09:40:05,112 - gunicorn.worker - INFO - Booting worker with pid: 4044
+2026-12-11 09:40:05,230 - app.config - ERROR - Missing required environment variable: REDIS_CLUSTER_URI
+2026-12-11 09:40:05,231 - app.bootstrap - CRITICAL - Application startup aborted due to invalid configuration in worker pid=4044
+Traceback (most recent call last):
+  File "/opt/billing-service/app/main.py", line 42, in create_app
+    settings = load_production_settings()
+  File "/opt/billing-service/app/config.py", line 89, in load_production_settings
+    redis_uri = os.environ["REDIS_CLUSTER_URI"]
+KeyError: 'REDIS_CLUSTER_URI'
+2026-12-11 09:40:06,018 - gunicorn.main - CRITICAL - Shutting down: Master failed to boot any worker after 4 consecutive attempts
+2026-12-11 09:40:06,044 - gunicorn.main - INFO - Reason: App failed to load (exit code 3)
+2026-12-11 09:40:07,112 - k8s-deployment - ERROR - Readiness probe failed for pod billing-service-64c8f9-9lm2p: HTTP probe failed
+2026-12-11 09:40:08,450 - config-sync - WARNING - ConfigMap billing-service-env v42 mounted without secret key REDIS_CLUSTER_URI
+2026-12-11 09:40:09,901 - auth-proxy - INFO - Forwarding token validation request Authorization: Bearer demo_test_token_alpha_99123456
+2026-12-11 09:40:10,204 - k8s-deployment - CRITICAL - Service billing-service has 0/3 ready replicas; deployment rollout halted
+2026-12-11 09:40:12,000 - gunicorn.main - INFO - Starting gunicorn 22.0.0 (pid=4099)
+2026-12-11 09:40:12,311 - app.config - ERROR - Missing required environment variable: REDIS_CLUSTER_URI
+2026-12-11 09:40:12,312 - app.bootstrap - CRITICAL - Application startup aborted due to invalid configuration in worker pid=4105
+Traceback (most recent call last):
+  File "/opt/billing-service/app/main.py", line 42, in create_app
+    settings = load_production_settings()
+  File "/opt/billing-service/app/config.py", line 89, in load_production_settings
+    redis_uri = os.environ["REDIS_CLUSTER_URI"]
+KeyError: 'REDIS_CLUSTER_URI'
+2026-12-11 09:40:14,500 - healthcheck-sidecar - WARNING - Probe GET http://127.0.0.1:8000/healthz failed: Connection refused
+2026-12-11 09:40:16,800 - alertmanager - CRITICAL - P1 Incident: billing-service startup crash loop (missing configuration)
